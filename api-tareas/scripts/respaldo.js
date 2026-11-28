@@ -1,6 +1,6 @@
 /**
  * Respaldo y restauración lógica de la base (Extended JSON: conserva ObjectId y fechas).
- * Complementa los snapshots de Atlas y no requiere instalar mongodump.
+ * No requiere instalar mongodump.
  *
  *   npm run respaldo                         -> backups/AAAA-MM-DDTHH-MM-SS.json
  *   npm run restaurar -- backups/archivo.json -> reemplaza las colecciones con el respaldo
