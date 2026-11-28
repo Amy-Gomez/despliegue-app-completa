@@ -1,0 +1,28 @@
+{
+  "name": "api-tareas",
+  "version": "4.1.0",
+  "description": "API REST de tareas con Express, MongoDB, adjuntos y eventos en tiempo real",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "respaldo": "node --env-file-if-exists=.env scripts/respaldo.js respaldar",
+    "restaurar": "node --env-file-if-exists=.env scripts/respaldo.js restaurar",
+    "rendimiento": "node scripts/rendimiento.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.11.4",
+    "multer": "^2.5.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
