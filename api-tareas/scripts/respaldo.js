@@ -27,13 +27,13 @@ const respaldar = () => conBaseDeDatos(async (db) => {
 
   await fs.mkdir(DIRECTORIO, { recursive: true });
   const archivo = path.join(DIRECTORIO, `${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.json`);
-  await fs.writeFile(archivo, EJSON.stringify(contenido, null, 0, { relaxed: false }), { mode: 0o600 });
+  await fs.writeFile(archivo, EJSON.stringify(contenido, null, 2, { relaxed: true }), { mode: 0o600 });
   console.log(`Respaldo creado: ${archivo} (${Object.entries(contenido).map(([c, d]) => `${c}: ${d.length}`).join(', ')})`);
 });
 
 const restaurar = (archivo) => conBaseDeDatos(async (db) => {
   if (!archivo) throw new Error('Indica el archivo: npm run restaurar -- backups/<archivo>.json');
-  const contenido = EJSON.parse(await fs.readFile(archivo, 'utf8'), { relaxed: false });
+  const contenido = EJSON.parse(await fs.readFile(archivo, 'utf8'), { relaxed: true });
   for (const [nombre, documentos] of Object.entries(contenido)) {
     await db.collection(nombre).deleteMany({});
     if (documentos.length) await db.collection(nombre).insertMany(documentos);
